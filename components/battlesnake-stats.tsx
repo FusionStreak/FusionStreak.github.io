@@ -21,6 +21,8 @@ import {
   Swords,
   Apple,
   Cherry,
+  User,
+  LayoutDashboard,
 } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -102,53 +104,26 @@ export function BattlesnakeStats() {
           <div className="space-y-3">
             <div className="space-y-2">
               <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-                Classic Battlesnake (play.battlesnake.com)
+                Links
               </p>
               <div className="flex flex-wrap gap-2">
                 <Button variant="outline" size="sm" asChild>
                   <Link
-                    href="https://play.battlesnake.com/profile/fusionstreak"
+                    href="https://fusionsnake.sayfullaheid.me/dashboard"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <TrendingUp className="mr-2 h-4 w-4" />
-                    Profile
+                    <LayoutDashboard className="mr-2 h-4 w-4" />
+                    Dashboard
                   </Link>
                 </Button>
-                <Button variant="outline" size="sm" asChild>
-                  <Link
-                    href="https://play.battlesnake.com/leaderboard/standard/fusionstreak/stats"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Trophy className="mr-2 h-4 w-4" />
-                    Standard
-                  </Link>
-                </Button>
-                <Button variant="outline" size="sm" asChild>
-                  <Link
-                    href="https://play.battlesnake.com/leaderboard/standard-duels/fusionstreak/stats"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Target className="mr-2 h-4 w-4" />
-                    Duels
-                  </Link>
-                </Button>
-              </div>
-            </div>
-            <div className="space-y-2">
-              <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-                Arena Engine (arena.battlesnake.com)
-              </p>
-              <div className="flex flex-wrap gap-2">
                 <Button variant="outline" size="sm" asChild>
                   <Link
                     href="https://arena.battlesnake.com/battlesnakes/52bbc1d4-c9b2-47c8-8952-7e05339bbf9b/profile"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <TrendingUp className="mr-2 h-4 w-4" />
+                    <User className="mr-2 h-4 w-4" />
                     Profile
                   </Link>
                 </Button>
@@ -352,98 +327,57 @@ export function BattlesnakeStats() {
         )}
 
         {/* Links */}
-        <div className="space-y-3">
-          <div className="space-y-2">
-            <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-              Classic Battlesnake (play.battlesnake.com)
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" asChild>
-                <Link
-                  href="https://play.battlesnake.com/profile/fusionstreak"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <TrendingUp className="mr-2 h-4 w-4" />
-                  Profile
-                </Link>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <Link
-                  href="https://play.battlesnake.com/leaderboard/standard/fusionstreak/stats"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Trophy className="mr-2 h-4 w-4" />
-                  Standard
-                </Link>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <Link
-                  href="https://play.battlesnake.com/leaderboard/standard-duels/fusionstreak/stats"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Swords className="mr-2 h-4 w-4" />
-                  Duels
-                </Link>
-              </Button>
-            </div>
-          </div>
-          <div className="space-y-2">
-            <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-              Arena Engine (arena.battlesnake.com)
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" asChild>
-                <Link
-                  href="https://arena.battlesnake.com/battlesnakes/52bbc1d4-c9b2-47c8-8952-7e05339bbf9b/profile"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <TrendingUp className="mr-2 h-4 w-4" />
-                  Profile
-                </Link>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <Link
-                  href="https://arena.battlesnake.com/leaderboards/d692fd01-5376-4060-8c4c-91dc2ecfe3ba/entries/bbca3e0c-07bc-49bb-9efd-147e93bb29e5"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Trophy className="mr-2 h-4 w-4" />
-                  Standard
-                </Link>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <Link
-                  href="https://arena.battlesnake.com/leaderboards/77212f22-20f5-4e0c-8db6-78844318a9bc/entries/cbf3b8a0-e99e-4e33-8db9-cfe6a9f78054"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Swords className="mr-2 h-4 w-4" />
-                  Duels
-                </Link>
-              </Button>
-            </div>
-          </div>
-          <div className="space-y-2">
-            <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-              Resources
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" asChild>
-                <Link
-                  href="https://docs.battlesnake.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <BookText className="mr-2 h-4 w-4" />
-                  Learn More
-                </Link>
-              </Button>
-            </div>
-          </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" size="sm" asChild>
+            <Link
+              href="https://fusionsnake.sayfullaheid.me/dashboard"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <LayoutDashboard className="mr-2 h-4 w-4" />
+              Dashboard
+            </Link>
+          </Button>
+          <Button variant="outline" size="sm" asChild>
+            <Link
+              href="https://arena.battlesnake.com/battlesnakes/52bbc1d4-c9b2-47c8-8952-7e05339bbf9b/profile"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <User className="mr-2 h-4 w-4" />
+              Profile
+            </Link>
+          </Button>
+          <Button variant="outline" size="sm" asChild>
+            <Link
+              href="https://arena.battlesnake.com/leaderboards/d692fd01-5376-4060-8c4c-91dc2ecfe3ba/entries/bbca3e0c-07bc-49bb-9efd-147e93bb29e5"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Trophy className="mr-2 h-4 w-4" />
+              Standard
+            </Link>
+          </Button>
+          <Button variant="outline" size="sm" asChild>
+            <Link
+              href="https://arena.battlesnake.com/leaderboards/77212f22-20f5-4e0c-8db6-78844318a9bc/entries/cbf3b8a0-e99e-4e33-8db9-cfe6a9f78054"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Swords className="mr-2 h-4 w-4" />
+              Duels
+            </Link>
+          </Button>
+          <Button variant="outline" size="sm" asChild>
+            <Link
+              href="https://docs.battlesnake.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <BookText className="mr-2 h-4 w-4" />
+              Learn More
+            </Link>
+          </Button>
         </div>
       </CardContent>
     </Card>

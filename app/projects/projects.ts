@@ -192,7 +192,7 @@ export const projects: Project[] = [
       'Competes in Standard and Duels game modes on the Battlesnake platform',
     ],
     technologies: ['Rust', 'Actix-web', 'Pathfinding Algorithms', 'Docker'],
-    liveUrl: 'https://fusionsnake.sayfullaheid.me',
+    liveUrl: 'https://fusionsnake.sayfullaheid.me/dashboard',
     githubUrl: 'https://github.com/FusionStreak/FusionSnake',
     featured: false,
     createdAt: '2024-06-01',
