@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   experimental: {
     mdxRs: false,
+    agentUpgrade: 'latest',
   },
   typescript: {
     ignoreBuildErrors: true,
