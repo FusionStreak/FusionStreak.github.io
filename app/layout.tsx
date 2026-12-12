@@ -73,7 +73,7 @@ export default function RootLayout({
                 <header className="sticky top-0 z-40 px-2 pt-4 pb-2">
                   <div className="relative container mx-auto max-w-6xl">
                     <SimpleNav
-                      logo="/logo.svg"
+                      logo="/combo-icon.png"
                       logoAlt="Sayfullah Eid logo"
                       items={NAV_ITEMS}
                       className="bg-background/70 border-border/20 shadow-primary/5 rounded-2xl border shadow-lg backdrop-blur-xl"

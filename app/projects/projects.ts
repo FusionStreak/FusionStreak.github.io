@@ -206,8 +206,6 @@ export const projects: Project[] = [
       'A personal portfolio website showcasing my projects, experiences, and blog posts.',
     longDescription: [
       'Developed a modern, responsive portfolio website to showcase software development skills',
-      'Implemented dynamic project and experience displays with filtering capabilities',
-      'Created an integrated blog system for sharing technical insights and tutorials',
       'Designed with accessibility and performance optimization in mind',
     ],
     technologies: ['Next.js', 'ReactJS', 'TypeScript', 'Tailwind CSS'],
@@ -215,7 +213,7 @@ export const projects: Project[] = [
     featured: true,
     createdAt: '2022-12-25',
     status: 'in-progress',
-    imageUrl: '/logo.svg',
+    imageUrl: '/combo-icon.png',
   },
   {
     title: 'harmonia',
