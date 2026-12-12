@@ -19,14 +19,17 @@ export const experiences: Experience[] = [
     description:
       'Working on the Firmware R&D team to develop and maintain software for the company\'s line of digitizers. This includes developing new features, improving performance, and ensuring the reliability of our products.',
     achievements: [
+      'Designed a custom hardware-description node in the Device Tree that centralises hardware facts across multiple digitizer/datalogger platforms and their variants, giving every component and application a single trusted source for what is available on the device.',
+      'Authored Yocto recipes to build and ship the new Device Tree entries for each hardware platform variant.',
+      'Built an AI-assisted workflow using Claude Code and a shared Markdown knowledge store to plan tickets, investigate legacy systems, and support code reviews across multiple repositories.',
     ],
     technologies: [
       'Rust',
-      'Axum',
-      'Tokio',
+      'Embedded Linux',
+      'Yocto',
       'Svelte',
       'TypeScript',
-      'Docker',
+      'AI-Assisted Development'
     ],
     website: 'https://nanometrics.ca',
   },

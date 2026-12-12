@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Area,
   CartesianGrid,
@@ -29,12 +29,7 @@ import { ExternalLink, Percent } from 'lucide-react'
 const LIMIT_OPTIONS = [25, 50, 75, 100] as const
 type Limit = (typeof LIMIT_OPTIONS)[number]
 
-const SOURCE_OPTIONS = [
-  { value: 'all', label: 'All' },
-  { value: 'official', label: 'Classic' },
-  { value: 'official_arena', label: 'Arena' },
-] as const
-type SourceFilter = (typeof SOURCE_OPTIONS)[number]['value']
+const DASHBOARD_URL = 'https://fusionsnake.sayfullaheid.me/dashboard'
 
 // ── Types matching the API schema ──────────────────────────────────────
 
@@ -182,17 +177,11 @@ function HistoryTooltipContent({
 export function BattlesnakeHistoryChart() {
   const [limit, setLimit] = useState<Limit>(25)
   const [chartData, setChartData] = useState<ChartDataPoint[]>([])
-  const [sourceFilter, setSourceFilter] = useState<SourceFilter>('all')
   const [selectedPoint, setSelectedPoint] = useState<ChartDataPoint | null>(
     null,
   )
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-
-  const filteredData = useMemo(() => {
-    if (sourceFilter === 'all') return chartData
-    return chartData.filter((d) => d.source === sourceFilter)
-  }, [chartData, sourceFilter])
 
   useEffect(() => {
     setIsLoading(true)
@@ -247,21 +236,6 @@ export function BattlesnakeHistoryChart() {
 
   const headerControls = (
     <div className="hidden items-center gap-2 sm:flex">
-      <Tabs
-        value={sourceFilter}
-        onValueChange={(v) => {
-          setSourceFilter(v as SourceFilter)
-          setSelectedPoint(null)
-        }}
-      >
-        <TabsList className="h-8">
-          {SOURCE_OPTIONS.map(({ value, label }) => (
-            <TabsTrigger key={value} value={value} className="px-2.5 text-xs">
-              {label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </Tabs>
       <Tabs
         value={String(limit)}
         onValueChange={(v) => setLimit(Number(v) as Limit)}
@@ -332,7 +306,7 @@ export function BattlesnakeHistoryChart() {
 
   // ── Chart ────────────────────────────────────────────────────────────
 
-  const maxTurns = Math.max(...filteredData.map((d) => d.turns))
+  const maxTurns = Math.max(...chartData.map((d) => d.turns))
 
   return (
     <Card className="w-full">
@@ -344,8 +318,7 @@ export function BattlesnakeHistoryChart() {
               Recent Games
             </CardTitle>
             <CardDescription>
-              {filteredData.length} game{filteredData.length !== 1 ? 's' : ''}
-              {sourceFilter !== 'all' ? ` (${sourceFilter} only)` : ''} —
+              {chartData.length} game{chartData.length !== 1 ? 's' : ''} —
               cumulative win rate &amp; turns played
             </CardDescription>
           </div>
@@ -355,7 +328,7 @@ export function BattlesnakeHistoryChart() {
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
           <ComposedChart
-            data={filteredData}
+            data={chartData}
             margin={{ top: 8, right: 8, bottom: 0, left: -16 }}
           >
             <defs>
@@ -456,29 +429,19 @@ export function BattlesnakeHistoryChart() {
               <span>{selectedPoint.turns} turns</span>
               <span>{selectedPoint.winRate.toFixed(1)}% win rate</span>
             </div>
-            {selectedPoint.source === 'official' ? (
-              <a
-                href={`https://play.battlesnake.com/game/${selectedPoint.gameId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:text-primary/80 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
-              >
-                Watch Replay - Classic
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            ) : selectedPoint.source === 'official_arena' ? (
+            {selectedPoint.source === 'official_arena' ? (
               <a
                 href={`https://arena.battlesnake.com/games/${selectedPoint.gameId}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:text-primary/80 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
               >
-                Watch Replay - Arena
+                Watch Replay
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             ) : (
               <span className="text-muted-foreground text-xs">
-                Custom game — no replay available
+                No replay available
               </span>
             )}
           </div>
@@ -487,6 +450,17 @@ export function BattlesnakeHistoryChart() {
             Click any point to see game details
           </p>
         )}
+        <div className="mt-3 flex justify-center">
+          <a
+            href={DASHBOARD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary hover:text-primary/80 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
+          >
+            View all games on the dashboard
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </CardContent>
     </Card>
   )
