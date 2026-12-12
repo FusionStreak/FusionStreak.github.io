@@ -43,7 +43,7 @@ export default function HomePage() {
               Technical Expertise
             </CardTitle>
             <CardDescription className="text-base md:text-lg">
-              Technologies and tools I use to build modern applications
+              From embedded Linux firmware to full-stack web applications
             </CardDescription>
           </CardHeader>
           <CardContent>
